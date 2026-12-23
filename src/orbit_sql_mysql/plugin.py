@@ -66,7 +66,7 @@ class MySQLPlugin(Plugin):
         """Run a read-only connectivity query and close all temporary pool resources."""
         async with self._database() as database:
             await database.fetch_one("SELECT 1")
-        return ControlResult("MySQL database is reachable.")
+        return ControlResult(summary="MySQL database is reachable.")
 
 
 __all__ = ["MySQLPlugin"]
