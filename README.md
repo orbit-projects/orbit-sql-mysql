@@ -13,9 +13,10 @@ is cancelled during result reading, preventing stale results from being reused b
 The adapter propagates cancellation and relies on this driver behavior to keep the pool safe.
 
 ```bash
-pip install orbit-data orbit-sql orbit-sql-mysql
-# Add the Core lifecycle plugin only when the application uses it:
-pip install 'orbit-sql-mysql[core]'
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-mysql
+# For the Core lifecycle plugin, install Core and the optional extra too:
+python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e './orbit-sql-mysql[core]'
 ```
 
 TLS peer verification is enabled by default. Set `ssl_ca` when the server uses a private CA; the
