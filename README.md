@@ -73,10 +73,10 @@ reads, transaction rollback, and pool cleanup against a disposable MySQL databas
 removes only a uniquely named table. Remote targets are skipped unless explicitly enabled; TLS
 remains on when testing a remote endpoint. Release validation must still include supported MySQL
 versions, TLS verification, cancellation behavior and hosted CI wheel builds for the asyncmy Cython
-extension. This package is in alpha and supports Python 3.11 through 3.14; the package suite passes
-on each version (the live-service test skips unless a DSN is supplied). The live check passed on
-Python 3.11 against TLS-enabled MySQL 8.4.11 with asyncmy 0.2.15; it does not validate the other
-supported Python or MySQL versions.
+extension. This package is in alpha and supports Python 3.11 through 3.14. Hosted workflow results
+provide CI status. The opt-in live test exercises a configured MySQL service; compatibility with a
+specific server, TLS setup, and Python/client combination must be established in the target
+environment.
 
 For a disposable local TLS-enabled MySQL service, set the DSN and CA file, then run only the live
 test:
