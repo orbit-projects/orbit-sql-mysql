@@ -9,11 +9,8 @@ ORM, migration engine, or SQL abstraction.
 The adapter can be used with `orbit-sql` without Core. `MySQLPlugin` is an optional Core lifecycle
 integration imported from `orbit_sql_mysql.plugin` and installed with the `[core]` extra.
 
-```bash
-pip install orbit-data orbit-sql orbit-sql-mysql
-# Add the Core lifecycle plugin only when the application uses it:
-pip install 'orbit-sql-mysql[core]'
-```
+Install Orbit Data, Orbit SQL, and this provider from the package source selected for the
+application. Add the `[core]` extra only when the application uses the lifecycle plugin.
 
 TLS peer verification is enabled by default. Set `ssl_ca` when the server uses a private CA; the
 adapter still verifies the certificate chain and hostname. Credentials are represented as secret
@@ -98,7 +95,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative source modules:
 
 - `src/orbit_sql_mysql/__init__.py`
 - `src/orbit_sql_mysql/adapter.py`
