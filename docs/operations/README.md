@@ -1,13 +1,8 @@
 # Orbit SQL MySQL: operations
 
-`orbit-sql-mysql` implements Orbit's SQL contract with the asyncmy connection pool. Install it with
-the Core runtime and SQL capability:
-
-```bash
-python -m pip install orbit-data orbit-sql orbit-sql-mysql
-# Add the Core lifecycle plugin only when the application uses it:
-python -m pip install 'orbit-sql-mysql[core]'
-```
+`orbit-sql-mysql` implements Orbit's SQL contract with the asyncmy connection pool. Install Orbit
+Data, Orbit SQL, and this provider from the package source configured for the deployment. Add the
+`[core]` extra when using the Core lifecycle plugin.
 
 Configure `MySQLConfig` with `host`, `port`, `username`, `password`, and `database`. Pool size,
 connection timeout, command timeout, close timeout, connection recycle interval, and TLS CA path

@@ -12,12 +12,8 @@ The adapter requires `asyncmy` 0.2.12 or later. That driver release
 is cancelled during result reading, preventing stale results from being reused by another caller.
 The adapter propagates cancellation and relies on this driver behavior to keep the pool safe.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-mysql
-# For the Core lifecycle plugin, install Core and the optional extra too:
-python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e './orbit-sql-mysql[core]'
-```
+Install Orbit Data, Orbit SQL, and this provider from the package source selected for the
+application. Add the optional `core` extra only when using `MySQLPlugin` with Orbit Core.
 
 TLS peer verification is enabled by default. Set `ssl_ca` when the server uses a private CA; the
 adapter still verifies the certificate chain and hostname. Credentials are represented as secret
@@ -91,7 +87,10 @@ Licensed under Apache-2.0.
 
 ## Documentation
 
-The package-specific guides cover [architecture](docs/architecture/overview.md), [operations and security](docs/operations/README.md), and [development](docs/development/README.md), with [security guidance](docs/security/overview.md). The [documentation index](docs/README.md) links to the full package overview and project policies.
+Read the [architecture](docs/architecture/overview.md),
+[operations and security](docs/operations/README.md), and
+[development](docs/development/README.md) guides. The [security guide](docs/security/overview.md)
+covers deployment controls. The [documentation index](docs/README.md) links to project policies.
 
 See the [changelog](CHANGELOG.md) for release history.
 

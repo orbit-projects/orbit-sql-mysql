@@ -4,6 +4,7 @@ Notable changes to `orbit-sql-mysql` are recorded here.
 
 ## Unreleased
 
+- Remove workspace-specific install commands from public guides.
 - Initial release notes for the async MySQL adapter, including bounded pooled connections,
   parameterized SQL translation, explicit transaction scopes, and typed provider error mapping.
 - Documented read-replica selection and read-only transaction behavior, plus the optional Core
