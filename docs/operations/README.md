@@ -4,10 +4,11 @@
 Data, Orbit SQL, and this provider from the package source configured for the deployment. Add the
 `[core]` extra when using the Core lifecycle plugin.
 
-Configure `MySQLConfig` with `host`, `port`, `username`, `password`, and `database`. Pool size,
-connection timeout, command timeout, close timeout, connection recycle interval, and TLS CA path
-are explicit fields; see the [configuration model](../../src/orbit_sql_mysql/config.py) for their
-bounds and defaults. Prefer a secret manager for the password. `ssl` defaults to true, and
+Configure `MySQLConfig` with `host`, `port`, `username`, `password`, and `database`. Pool sizes
+range from 1 to 128 per endpoint; connect, command, and close timeouts are greater than zero and
+limited to five minutes. At most 32 replicas may be configured, and the combined maximum pool size
+is 1,024 connections. Connection recycling defaults to 30 minutes. Prefer a secret manager for the
+password. `ssl` defaults to true, and
 `ssl_ca` adds a private CA while retaining certificate and hostname verification. Use `ssl=False`
 only with an isolated local development server.
 
