@@ -69,39 +69,15 @@ provide CI status. The opt-in live test exercises a configured MySQL service; co
 specific server, TLS setup, and Python/client combination must be established in the target
 environment.
 
-For a disposable local TLS-enabled MySQL service, set the DSN and CA file, then run only the live
-test:
-
-```bash
-ORBIT_MYSQL_DSN='mysql://orbit_test:orbit_test@127.0.0.1:53306/orbit_test' \
-ORBIT_MYSQL_SSL_CA='/path/to/test-ca.pem' \
-  pytest -q tests/test_live_mysql.py
-```
+See the README for the opt-in live-service test prerequisites.
 
 Licensed under Apache-2.0.
 
-## Declared dependencies
+## Runtime dependencies
 
-The following dependency declarations come from the checked-in manifests. Optional groups and development dependencies are called out separately.
-
-### `pyproject.toml`
-- `orbit-sql>=0.1.0a1,<0.2`
-- `asyncmy>=0.2.12,<0.3`
-- `pydantic>=2.8,<3`
-- Optional `core` extra: `orbit-core>=0.1.0a1,<0.2` for `MySQLPlugin`.
-- Development dependencies: Core for plugin tests, plus pytest, pytest-asyncio, Ruff, and mypy.
-
-Declared dependencies do not mean that optional providers or services are bundled with this package.
-
-## Implementation layout
-
-Representative source modules:
-
-- `src/orbit_sql_mysql/__init__.py`
-- `src/orbit_sql_mysql/adapter.py`
-- `src/orbit_sql_mysql/config.py`
-- `src/orbit_sql_mysql/database.py`
-- `src/orbit_sql_mysql/plugin.py`
+The adapter requires the provider-neutral `orbit-sql` contract and asyncmy. The Core lifecycle plugin
+is an optional integration and requires Orbit Core. Neither the MySQL server nor optional Orbit
+components are bundled with the adapter.
 
 ## Public contract and scope
 
